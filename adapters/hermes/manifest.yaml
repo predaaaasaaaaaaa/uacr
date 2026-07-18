@@ -1,0 +1,29 @@
+schema: uacr/adapter-manifest/v1
+id: hermes
+display_name: Hermes
+description: Nous Research hermes-agent via its api_server platform (HTTP + SSE runs API)
+transport: http-sse
+capabilities:
+  streaming: true
+  interrupt: true
+  approvals: true
+  sessions: true
+  progress_events: true
+connection:
+  base_url: http://127.0.0.1:8642
+  auth_env: HERMES_API_SERVER_KEY
+health:
+  endpoint: /health
+routing:
+  keywords: [hermes]
+  default: false
+setup_notes: |
+  Hermes' api_server platform is disabled by default. Enable it once (manual,
+  outside UACR — Hermes is read-only for this runtime):
+    1. Add to ~/.hermes/.env:
+         API_SERVER_ENABLED=true
+         API_SERVER_KEY=<long random string>
+    2. systemctl --user restart hermes-gateway.service
+    3. Put the same key in <your-uacr-clone>/config/uacr.env as
+         HERMES_API_SERVER_KEY=<the key>
+    4. Verify: curl -H "Authorization: Bearer $KEY" http://127.0.0.1:8642/health

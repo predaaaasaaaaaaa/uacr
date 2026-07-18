@@ -1,0 +1,22 @@
+[Unit]
+Description=UACR — Universal Agent Communication Runtime (voice layer)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# {{UACR_ROOT}} and {{DISPLAY}} are substituted by setup.sh at install time —
+# install via ./setup.sh, don't copy this template verbatim.
+ExecStart={{UACR_ROOT}}/.venv/bin/python -m uacr.daemon
+WorkingDirectory={{UACR_ROOT}}
+Environment=DISPLAY={{DISPLAY}}
+Environment=UACR_HOME={{UACR_ROOT}}
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=15
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

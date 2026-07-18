@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uacr"
+version = "0.1.0"
+description = "Universal Agent Communication Runtime — voice-first operating layer for local AI agents"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9",
+    "websockets>=12",
+    "PyYAML>=6",
+    "numpy>=1.26",
+    "sounddevice>=0.4.6",
+    "faster-whisper>=1.0",
+    "edge-tts>=6.1",
+    "pynput>=1.7",
+    "cryptography>=42",
+]
+
+[project.scripts]
+uacrd = "uacr.daemon:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,22 @@
+schema: uacr/adapter-manifest/v1
+id: openclaw
+display_name: OpenClaw
+description: OpenClaw via its WebSocket gateway RPC (protocol v3, token auth)
+transport: websocket
+capabilities:
+  streaming: true
+  interrupt: true
+  approvals: false   # exec approvals ride the gateway UI/chat today; v2 target
+  sessions: true
+  progress_events: true
+connection:
+  url: ws://127.0.0.1:18789
+  auth_env: OPENCLAW_GATEWAY_TOKEN
+routing:
+  keywords: [openclaw, claw]
+  default: true
+setup_notes: |
+  Uses the running openclaw-gateway on ws://127.0.0.1:18789. The token is
+  read from the OPENCLAW_GATEWAY_TOKEN env var (uacr/config/uacr.env); if
+  unset, the adapter falls back to reading gateway.auth.token from
+  ~/.openclaw/openclaw.json (read-only). No OpenClaw-side changes needed.

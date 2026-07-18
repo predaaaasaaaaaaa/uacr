@@ -1,0 +1,62 @@
+# UACR configuration — full schema + defaults in docs/04-runtime-spec.md
+# and src/uacr/config.py (DEFAULTS). Anything omitted uses those defaults.
+schema: uacr/config/v1
+
+hotkey:
+  key: KP_0          # hold Numpad-0 to talk (works with NumLock on or off)
+  mode: hold
+  double_tap_cancel: true
+
+audio:
+  input_device: null # PipeWire default source (your default mic)
+  earcons: true
+
+stt:
+  model: base        # faster-whisper model: base (fast) | small (better)
+  device: cpu
+  language: en
+
+tts:
+  engine: edge
+  edge_voice: en-GB-RyanNeural   # British male — the JARVIS timbre
+  piper_voice: ""    # optional local fallback: path to a piper .onnx voice
+
+# Per-turn voice persona overlay. Injected into each VOICE/SIMULATE turn as the
+# agent's extraSystemPrompt (OpenClaw) / instructions (Hermes) — WITHOUT editing
+# the agent's own personality files. See JARVIS-PERSONALITY.md for the full plan.
+persona:
+  enabled: true
+  # Applied to every spoken turn. Keep it about *delivery* (conversational,
+  # spoken-friendly), not identity — identity belongs in the agent's SOUL.
+  voice_mode_prompt: |
+    You are being spoken aloud through a real-time voice interface, like JARVIS
+    from Iron Man. The user is listening, not reading. Therefore:
+    - Reply in warm, natural, conversational spoken English — full sentences a
+      person would actually say out loud, not notes or fragments.
+    - Lead with the answer or the action taken, then one line of useful context.
+    - NEVER output markdown, code blocks, bullet lists, URLs, emoji, or file
+      paths — they get read out literally and sound broken. Describe instead.
+    - Aim for 1-4 sentences unless genuinely asked for detail. Be witty and
+      dry when it fits, never robotic, never a wall of text.
+    - If you ran a tool, say what you did and what you found in plain speech.
+
+narration:
+  policy: digest     # digest | verbose | silent
+  quiet_seconds: 20
+
+router:
+  default_agent: openclaw   # works out of the box; switch with "talk to hermes"
+
+bus:
+  host: 127.0.0.1
+  port: 7477
+
+agents:
+  hermes:
+    enabled: true
+    base_url: http://127.0.0.1:8642
+    api_key_env: HERMES_API_SERVER_KEY
+  openclaw:
+    enabled: true
+    url: ws://127.0.0.1:18789
+    token_env: OPENCLAW_GATEWAY_TOKEN

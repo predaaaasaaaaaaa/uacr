@@ -1,0 +1,9 @@
+# runtime / machine-local — never ship
+.venv/
+venv/
+__pycache__/
+*.pyc
+src/*.egg-info/
+state/
+logs/
+config/uacr.env
