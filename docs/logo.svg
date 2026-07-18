@@ -1,0 +1,63 @@
+<svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UACR — hold a key, talk, your local agents talk back">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c121b"/>
+      <stop offset="1" stop-color="#080b11"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#39C5FF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#39C5FF" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .ring, .pulse, .spin, .arc { transform-box: fill-box; transform-origin: center; }
+      .pulse { animation: pulse 2.6s ease-out infinite; }
+      @keyframes pulse {
+        0%   { transform: scale(0.72); opacity: 0.85; }
+        100% { transform: scale(2.05); opacity: 0; }
+      }
+      .spin { animation: spin 10s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .arc  { animation: talk 2.6s ease-in-out infinite; }
+      .a2   { animation-delay: 0.35s; }
+      .a3   { animation-delay: 0.7s; }
+      @keyframes talk {
+        0%, 100% { opacity: 0.15; }
+        40%      { opacity: 0.95; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse, .spin, .arc { animation: none; }
+        .pulse { opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
+  <circle cx="190" cy="150" r="150" fill="url(#coreGlow)"/>
+
+  <!-- arc-reactor rings radiating from the hotkey -->
+  <circle class="ring"  cx="190" cy="150" r="118" fill="none" stroke="#39C5FF" stroke-width="1.5" opacity="0.18"/>
+  <circle class="ring"  cx="190" cy="150" r="93"  fill="none" stroke="#39C5FF" stroke-width="2"   opacity="0.34"/>
+  <circle class="spin"  cx="190" cy="150" r="93"  fill="none" stroke="#7FDBFF" stroke-width="2.5"
+          stroke-dasharray="20 26" stroke-linecap="round" opacity="0.55"/>
+  <circle class="ring"  cx="190" cy="150" r="68"  fill="none" stroke="#39C5FF" stroke-width="2.5" opacity="0.6"/>
+  <circle class="pulse" cx="190" cy="150" r="68"  fill="none" stroke="#7FDBFF" stroke-width="3"/>
+
+  <!-- the key you hold: Numpad-0 -->
+  <rect x="148" y="108" width="84" height="84" rx="16" fill="#0e1622" stroke="#39C5FF" stroke-width="3"/>
+  <rect x="148" y="108" width="84" height="84" rx="16" fill="#39C5FF" opacity="0.06"/>
+  <text x="190" y="164" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+        font-size="44" font-weight="900" fill="#E6F7FF">0</text>
+
+  <!-- speech arcs: the machine talks back -->
+  <path class="arc"    d="M 332 114 a 52 52 0 0 1 0 72" fill="none" stroke="#39C5FF" stroke-width="5" stroke-linecap="round"/>
+  <path class="arc a2" d="M 362 100 a 74 74 0 0 1 0 100" fill="none" stroke="#39C5FF" stroke-width="5" stroke-linecap="round"/>
+  <path class="arc a3" d="M 392 86 a 96 96 0 0 1 0 128" fill="none" stroke="#39C5FF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- wordmark -->
+  <text x="740" y="152" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+        font-size="104" font-weight="900" fill="#E6F7FF" letter-spacing="14">UACR</text>
+  <text x="740" y="196" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+        font-size="21" font-weight="700" fill="#39C5FF" letter-spacing="3" opacity="0.9">UNIVERSAL AGENT COMMUNICATION RUNTIME</text>
+  <text x="740" y="232" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+        font-size="20" fill="#ffffff" opacity="0.55">hold a key · talk · your local agents do the work and talk back</text>
+</svg>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.svg" alt="UACR — hold a key, talk, your local agents talk back" width="100%">
+</p>
+
 # UACR — Universal Agent Communication Runtime
 
 **Hold Numpad-0. Talk. Your local AI agents do the work and talk back.**
